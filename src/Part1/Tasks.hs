@@ -106,9 +106,25 @@ type Point2D = (Double, Double)
 
 -- рассчитайте площадь многоугольника по формуле Гаусса
 -- многоугольник задан списком координат
+shapeHelperMul :: [(Double, Double)] -> [Double]
+shapeHelperMul = map (\x -> (fst x * snd x))
+
+shapeHelper1 :: [(a, b)] -> [(a, b)]
+shapeHelper1 points@(y : ys) = zip (map fst points) (map snd ys)
+
+shapeSum1 :: [(Double, Double)] -> Double
+shapeSum1 points = sum $ shapeHelperMul $ shapeHelper1 points
+
+shapeHelper2 :: [(b1, b2)] -> [(b2, b1)]
+shapeHelper2 points@(y : ys) = zip (map snd points) (map fst ys)
+
+shapeSum2 :: [(Double, Double)] -> Double
+shapeSum2 points = sum $ shapeHelperMul $ shapeHelper2 points
+
 shapeArea :: [Point2D] -> Double
--- shapeArea points = notImplementedYet
-shapeArea = notImplementedYet
+shapeArea points@(y : ys) = 0.5 * abs (shapeSum1 cyclicPoints - shapeSum2 cyclicPoints)
+  where
+    cyclicPoints = points ++ [y]
 
 -- треугольник задан длиной трёх своих сторон.
 -- функция должна вернуть
