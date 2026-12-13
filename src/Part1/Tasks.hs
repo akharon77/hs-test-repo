@@ -95,7 +95,8 @@ isDateCorrect d m y
 -- возведение числа в степень, duh
 -- готовые функции и плавающую арифметику использовать нельзя
 myPow :: Integer -> Integer -> Integer
-myPow = notImplementedYet
+myPow a 0 = 1
+myPow a n = a * myPow a (n - 1)
 
 -- является ли данное число простым?
 isPrime :: Integer -> Bool
