@@ -133,4 +133,13 @@ shapeArea points@(y : ys) = 0.5 * abs (shapeSum1 cyclicPoints - shapeSum2 cyclic
 --  2, если он прямоугольный
 --  -1, если это не треугольник
 triangleKind :: Double -> Double -> Double -> Integer
-triangleKind a b c = notImplementedYet
+triangleKind a b c
+  | sa + sb < sc = -1
+  | abs (sq) < 1e-6 = 2
+  | sq > 0 = 1
+  | otherwise = 0
+  where
+    sa = minimum [a, b, c]
+    sc = maximum [a, b, c]
+    sb = a + b + c - sa - sc
+    sq = sa * sa + sb * sb - sc * sc
