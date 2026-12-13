@@ -100,7 +100,7 @@ myPow a n = a * myPow a (n - 1)
 
 -- является ли данное число простым?
 isPrime :: Integer -> Bool
-isPrime = notImplementedYet
+isPrime n = all (\x -> not (x == 0)) (map (\x -> n `mod` x) [2 .. n - 1])
 
 type Point2D = (Double, Double)
 
