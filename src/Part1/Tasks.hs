@@ -1,6 +1,6 @@
 module Part1.Tasks where
 
-import Util(notImplementedYet)
+import Util (notImplementedYet)
 
 -- синус числа (формула Тейлора)
 mySin :: Double -> Double
@@ -12,7 +12,10 @@ myCos = notImplementedYet
 
 -- наибольший общий делитель двух чисел
 myGCD :: Integer -> Integer -> Integer
-myGCD = notImplementedYet
+myGCD a 0
+  | a > 0 = a
+  | a <= 0 = -a
+myGCD a b = myGCD b (a `mod` b)
 
 -- является ли дата корректной с учётом количества дней в месяце и
 -- вискокосных годов?
