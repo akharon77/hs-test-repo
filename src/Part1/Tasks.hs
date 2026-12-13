@@ -3,12 +3,61 @@ module Part1.Tasks where
 import Util (notImplementedYet)
 
 -- синус числа (формула Тейлора)
+myFac :: Double -> Double
+myFac 0 = 1
+myFac n = n * myFac (n - 1)
+
+invFakLst :: [Double]
+invFakLst = map (\x -> 1 / myFac x) [0 ..]
+
+sinSignLst :: [Double]
+sinSignLst = 0 : 1 : 0 : -1 : sinSignLst
+
+sinCoeffLst :: [Double]
+sinCoeffLst = zipWith (*) sinSignLst invFakLst
+
+powersLst :: Double -> [Double]
+powersLst x = iterate (x *) 1
+
+normArg :: Double -> Double
+normArg x
+  | y < -pi = y + 2 * pi
+  | y > pi = y - 2 * pi
+  | otherwise = y
+  where
+    y = x - fromIntegral (floor (x / (2 * pi))) * 2 * pi
+
+trigHelper :: [Double] -> Double -> Double
+trigHelper l x = sum $ take 42 $ zipWith (*) l (powersLst x)
+
+sinHelper :: Double -> Double
+sinHelper = trigHelper sinCoeffLst
+
 mySin :: Double -> Double
-mySin = notImplementedYet
+mySin x
+  | y < 0 = -mySin (-y)
+  | y > pi / 2 = mySin (pi - y)
+  | otherwise = sinHelper y
+  where
+    y = normArg x
 
 -- косинус числа (формула Тейлора)
+cosSignLst :: [Double]
+cosSignLst = 1 : 0 : -1 : 0 : cosSignLst
+
+cosCoeffLst :: [Double]
+cosCoeffLst = zipWith (*) cosSignLst invFakLst
+
+cosHelper :: Double -> Double
+cosHelper = trigHelper cosCoeffLst
+
 myCos :: Double -> Double
-myCos = notImplementedYet
+myCos x
+  | y < 0 = myCos (-y)
+  | y > pi / 2 = -myCos (pi - y)
+  | otherwise = cosHelper y
+  where
+    y = normArg x
 
 -- наибольший общий делитель двух чисел
 myGCD :: Integer -> Integer -> Integer
