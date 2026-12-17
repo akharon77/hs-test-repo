@@ -43,15 +43,13 @@ replaceVar varName replacement (IntConstant a) = IntConstant a
 -- Посчитать значение выражения `Term`
 -- если оно состоит только из констант
 evaluate :: Term -> Term
-evaluate (BinaryTerm Times (IntConstant 0) rhs) = IntConstant 0
-evaluate (BinaryTerm Times lhs (IntConstant 0)) = IntConstant 0
 evaluate (BinaryTerm op (IntConstant a) (IntConstant b))
   | op == Plus = IntConstant (a + b)
   | op == Minus = IntConstant (a - b)
   | op == Times = IntConstant (a * b)
 evaluate expr@(BinaryTerm op lhs rhs)
-  | evaluatedExpr == expr = expr
-  | otherwise = evaluate evaluatedExpr
+  | evalArgsExpr == expr = expr
+  | otherwise = evaluate evalArgsExpr
   where
-    evaluatedExpr = BinaryTerm op (evaluate lhs) (evaluate rhs)
+    evalArgsExpr = BinaryTerm op (evaluate lhs) (evaluate rhs)
 evaluate expr = expr
