@@ -34,16 +34,37 @@ instance (Show a) => Show (ReverseList a) where
         showsElements xs . showString "," . showsPrec 0 x
   show x = showsPrec 0 x ""
 
-instance Eq (ReverseList a) where
-  (==) = notImplementedYet
-  (/=) = notImplementedYet
+instance (Eq a) => Eq (ReverseList a) where
+  (==) REmpty REmpty = True
+  (==) REmpty _ = False
+  (==) _ REmpty = False
+  (==) (xs :< x) (ys :< y)
+    | x == y = xs == ys
+    | otherwise = False
 
-instance Semigroup (ReverseList a)
+  (/=) REmpty REmpty = False
+  (/=) REmpty _ = True
+  (/=) _ REmpty = True
+  (/=) (xs :< x) (ys :< y)
+    | x /= y = xs /= ys
+    | otherwise = True
 
-instance Monoid (ReverseList a)
+instance Semigroup (ReverseList a) where
+  xs <> REmpty = xs
+  xs <> (ys :< y) = (xs <> ys) :< y
 
-instance Functor ReverseList
+instance Monoid (ReverseList a) where
+  mempty = REmpty
 
-instance Applicative ReverseList
+instance Functor ReverseList where
+  fmap f REmpty = REmpty
+  fmap f (xs :< x) = (fmap f xs) :< f x
 
-instance Monad ReverseList
+instance Applicative ReverseList where
+  pure x = (REmpty :< x)
+  REmpty <*> xs = REmpty
+  (fs :< f) <*> xs = (fs <*> xs) <> fmap f xs
+
+instance Monad ReverseList where
+  REmpty >>= f = REmpty
+  (xs :< x) >>= f = (xs >>= f) <> f x
