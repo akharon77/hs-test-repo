@@ -1,14 +1,16 @@
 module Part5.Tasks where
 
-import Util(notImplementedYet)
+import Util (notImplementedYet)
 
 -- Реализуйте левую свёртку
 myFoldl :: (b -> a -> b) -> b -> [a] -> b
-myFoldl = notImplementedYet
+myFoldl f x [] = x
+myFoldl f x (y : ys) = myFoldl f (f x y) ys
 
 -- Реализуйте правую свёртку
 myFoldr :: (a -> b -> b) -> b -> [a] -> b
-myFoldr = notImplementedYet
+myFoldr f x [] = x
+myFoldr f x (y : ys) = f y (myFoldr f x ys)
 
 -- Используя реализации свёрток выше, реализуйте все остальные функции в данном файле
 
@@ -29,4 +31,3 @@ myFilter p = notImplementedYet
 
 myPartition :: (a -> Bool) -> [a] -> ([a], [a])
 myPartition p = notImplementedYet
-
