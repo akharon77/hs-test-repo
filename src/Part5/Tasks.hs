@@ -24,10 +24,18 @@ myConcat :: [[a]] -> [a]
 myConcat xs = foldr (\x ys -> x ++ ys) [] xs
 
 myReverse :: [a] -> [a]
-myReverse = notImplementedYet
+myReverse xs = foldl (\ys x -> x : ys) [] xs
 
 myFilter :: (a -> Bool) -> [a] -> [a]
-myFilter p = notImplementedYet
+myFilter p xs = foldr f [] xs
+  where
+    f x ys
+      | p x = x : ys
+      | otherwise = ys
 
 myPartition :: (a -> Bool) -> [a] -> ([a], [a])
-myPartition p = notImplementedYet
+myPartition p xs = foldr f ([], []) xs
+  where
+    f x (ys1, ys2)
+      | p x = (x : ys1, ys2)
+      | otherwise = (ys1, x : ys2)
