@@ -18,7 +18,7 @@ data SparseMatrix a = SparseMatrix
 class Matrix mx where
   width :: mx -> Int
   height :: mx -> Int
-  elem :: mx -> Int -> Int -> Int
+  get :: mx -> Int -> Int -> Int
   from :: Int -> Int -> (Int -> Int -> Int) -> mx
 
 -- Определите экземпляры данного класса для:
@@ -28,20 +28,20 @@ class Matrix mx where
 instance Matrix Int where
   width _ = 1
   height _ = 1
-  elem mx 0 0 = mx
+  get mx 0 0 = mx
   from 1 1 f = f 0 0
 
 instance Matrix [[Int]] where
   width [] = 0
   width (row : _) = length row
   height mx = length mx
-  elem mx i j = (mx !! i) !! j
+  get mx i j = (mx !! i) !! j
   from w h f = [[f i j | j <- [0 .. w - 1]] | i <- [0 .. h - 1]]
 
 instance Matrix (SparseMatrix Int) where
   width = sparseMatrixWidth
   height = sparseMatrixHeight
-  elem mx i j = findWithDefault 0 (i, j) (sparseMatrixElements mx)
+  get mx i j = findWithDefault 0 (i, j) (sparseMatrixElements mx)
   from w h f = SparseMatrix w h elems
     where
       elems = fromList [((i, j), val) | i <- [0 .. h - 1], j <- [0 .. w - 1], let val = f i j, val /= 0]
@@ -49,15 +49,23 @@ instance Matrix (SparseMatrix Int) where
 -- Реализуйте следующие функции
 -- Единичная матрица
 eye :: (Matrix m) => Int -> m
-eye w = notImplementedYet
+eye w = from w w f
+  where
+    f i j
+      | i == j = 1
+      | otherwise = 0
 
 -- Матрица, заполненная нулями
 zero :: (Matrix m) => Int -> Int -> m
-zero w h = notImplementedYet
+zero w h = from w h (\_ _ -> 0)
 
 -- Перемножение матриц
 multiplyMatrix :: (Matrix m) => m -> m -> m
-multiplyMatrix = notImplementedYet
+multiplyMatrix ma mb
+  | width ma /= height mb = error "invalid sizes"
+  | otherwise = from (height ma) (width mb) f
+  where
+    f i j = sum $ [(get ma i k) * (get mb k j) | k <- [0 .. (width ma) - 1]]
 
 -- Определитель матрицы
 determinant :: (Matrix m) => m -> Int
