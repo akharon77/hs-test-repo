@@ -15,13 +15,21 @@ data SparseMatrix a = SparseMatrix
 
 -- Определите класс типов "Матрица" с необходимыми (как вам кажется) операциями,
 -- которые нужны, чтобы реализовать функции, представленные ниже
-class Matrix mx
+class Matrix mx where
+  width :: mx -> Int
+  height :: mx -> Int
+  elem :: mx -> Int -> Int -> Int
+  from :: Int -> Int -> (Int -> Int -> Int) -> mx
 
 -- Определите экземпляры данного класса для:
 --  * числа (считается матрицей 1x1)
 --  * списка списков чисел
 --  * типа SparseMatrix, представленного выше
-instance Matrix Int
+instance Matrix Int where
+  width _ = 1
+  height _ = 1
+  elem mx 0 0 = mx
+  from 1 1 f = f 0 0
 
 instance Matrix [[Int]]
 
