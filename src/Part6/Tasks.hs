@@ -38,7 +38,13 @@ instance Matrix [[Int]] where
   elem mx i j = (mx !! i) !! j
   from w h f = [[f i j | j <- [0 .. w - 1]] | i <- [0 .. h - 1]]
 
-instance Matrix (SparseMatrix Int)
+instance Matrix (SparseMatrix Int) where
+  width = sparseMatrixWidth
+  height = sparseMatrixHeight
+  elem mx i j = findWithDefault 0 (i, j) (sparseMatrixElements mx)
+  from w h f = SparseMatrix w h elems
+    where
+      elems = fromList [((i, j), val) | i <- [0 .. h - 1], j <- [0 .. w - 1], let val = f i j, val /= 0]
 
 -- Реализуйте следующие функции
 -- Единичная матрица
