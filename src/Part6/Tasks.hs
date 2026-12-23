@@ -31,7 +31,12 @@ instance Matrix Int where
   elem mx 0 0 = mx
   from 1 1 f = f 0 0
 
-instance Matrix [[Int]]
+instance Matrix [[Int]] where
+  width [] = 0
+  width (row : _) = length row
+  height mx = length mx
+  elem mx i j = (mx !! i) !! j
+  from w h f = [[f i j | j <- [0 .. w - 1]] | i <- [0 .. h - 1]]
 
 instance Matrix (SparseMatrix Int)
 
