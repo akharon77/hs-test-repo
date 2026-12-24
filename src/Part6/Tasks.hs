@@ -68,5 +68,18 @@ multiplyMatrix ma mb
     f i j = sum $ [(get ma i k) * (get mb k j) | k <- [0 .. (width ma) - 1]]
 
 -- Определитель матрицы
+minor :: (Matrix mx) => mx -> Int -> Int -> [[Int]]
+minor m i j = [[get m l k | k <- [0 .. j - 1] ++ [j + 1 .. w - 1]] | l <- [0 .. i - 1] ++ [i + 1 .. h - 1]]
+  where
+    w = width m
+    h = height m
+
 determinant :: (Matrix m) => m -> Int
-determinant = notImplementedYet
+determinant m
+  | w == 0 = 1
+  | w == 1 = get m 0 0
+  | otherwise = sum [(-1) ^ c * (get m 0 c) * determinant (mminor 0 c) | c <- [0 .. w - 1]]
+  where
+    w = width m
+    h = height m
+    mminor i j = minor m i j
