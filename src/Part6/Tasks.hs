@@ -76,6 +76,7 @@ minor m i j = [[get m l k | k <- [0 .. j - 1] ++ [j + 1 .. w - 1]] | l <- [0 .. 
 
 determinant :: (Matrix m) => m -> Int
 determinant m
+  | w /= h = error "dimensions mismatch"
   | w == 0 = 1
   | w == 1 = get m 0 0
   | otherwise = sum [(-1) ^ c * (get m 0 c) * determinant (mminor 0 c) | c <- [0 .. w - 1]]
